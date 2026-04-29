@@ -1,0 +1,76 @@
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial;
+    background: #ffe4ec;
+    color: #d63384;
+}
+
+/* center image */
+#slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    width: 300px;
+    height: 300px;          /* ✅ fixed height */
+    object-fit: cover;      /* ✅ keeps image nice (no distortion) */
+
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+}
+
+/* button */
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border-radius: 20px;
+    background: #ff99cc;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* 🎈 balloons */
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 30px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-800px);}
+}
+
+/* 🎉 confetti */
+.confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {transform: translateY(100vh) rotate(360deg);}
+}
+
+/* 🎆 fireworks */
+.firework {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
